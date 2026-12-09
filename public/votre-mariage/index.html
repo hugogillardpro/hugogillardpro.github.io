@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#16120f">
+<title>Votre mariage · Hugo Gillard</title>
+<meta name="claude:search" content="Page personnelle des mariés d'un photographe et vidéaste de mariage : compte à rebours jusqu'au jour J, étapes du reportage, check-list de préparation, contacts du jour J, puis galerie, film et bon cadeau à partager après la livraison. Style crème et or, élégant, pensé pour le téléphone. Mode démo avec un couple d'exemple.">
+<link rel="icon" href="img/monogramme.svg" type="image/svg+xml">
+<!-- Polices du site (Playfair Display et Jost). Pour éviter Google Fonts, on peut les héberger sur le site. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --creme: #f6f1e8; --creme-2: #eee6d8; --ivoire: #fbf8f2; --encre: #221c17; --encre-2: #6b6056;
+    --or: #9c7d38; --or-texte: #7f6329; --or-clair: #d4bb85; --nuit: #16120f; --nuit-texte: #efe8dc;
+    --filet: rgba(34, 28, 23, 0.1); --filet-or: rgba(168, 136, 63, 0.4);
+    --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    --sans: 'Jost', 'Helvetica Neue', Arial, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--creme-2); color: var(--encre); font-family: var(--sans); font-size: 15px; line-height: 1.65; }
+  img { display: block; max-width: 100%; }
+  a { color: var(--or-texte); }
+  h1, h2 { font-family: var(--serif); font-weight: 400; margin: 0; line-height: 1.1; }
+  p { margin: 0; }
+  button { font: inherit; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--or); outline-offset: 3px; }
+
+  .page { max-width: 560px; margin: 0 auto; background: var(--creme); min-height: 100vh; overflow: hidden; }
+  .section { padding: 40px 24px; display: flex; flex-direction: column; gap: 22px; }
+  .section--ivoire { background: var(--ivoire); border-block: 1px solid var(--filet); }
+  .section--sable { background: var(--creme-2); }
+  .section--nuit { background: var(--nuit); color: var(--nuit-texte); }
+  .titre { display: flex; flex-direction: column; gap: 6px; }
+  .surtitre { font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--or-texte); }
+  .section--nuit .surtitre { color: var(--or-clair); }
+  .titre h2 { font-size: 32px; }
+  .discret { font-size: 14px; color: var(--encre-2); }
+  .section--nuit .discret { color: rgba(239, 232, 220, 0.75); }
+
+  .bouton { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 20px; border-radius: 999px; font-weight: 500; text-decoration: none; border: 1px solid transparent; }
+  .bouton--plein { background: var(--encre); color: var(--creme); }
+  .bouton--or { background: var(--or); color: var(--ivoire); }
+  .bouton--clair { background: var(--or-clair); color: var(--nuit); }
+  .bouton--contour { border-color: rgba(34, 28, 23, 0.3); color: var(--encre); background: transparent; }
+  .section--nuit .bouton--contour { border-color: rgba(212, 187, 133, 0.6); color: var(--nuit-texte); }
+
+  /* En-tête */
+  .hero { position: relative; height: min(640px, 88vh); min-height: 520px; color: var(--nuit-texte); overflow: hidden; }
+  .hero__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 35% 30%; }
+  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(22,18,15,0.35) 0%, rgba(22,18,15,0) 30%, rgba(22,18,15,0.1) 50%, rgba(22,18,15,0.85) 100%); }
+  .hero__sceau { position: absolute; z-index: 1; top: 28px; left: 50%; width: 76px; height: 76px; transform: translateX(-50%); }
+  .hero__texte { position: absolute; z-index: 1; left: 24px; right: 24px; bottom: 28px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
+  .hero__surtitre { font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--or-clair); }
+  .hero h1 { font-size: 46px; line-height: 1.05; overflow-wrap: anywhere; }
+  .hero h1 .amp { font-style: italic; color: var(--or-clair); }
+  .hero__sous-titre { color: rgba(239, 232, 220, 0.88); }
+  .compteur { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; width: 100%; margin-top: 14px; }
+  .compteur div { display: flex; flex-direction: column; align-items: center; padding: 10px 0 8px; border: 1px solid rgba(212,187,133,0.45); border-radius: 12px; background: rgba(22,18,15,0.35); }
+  .compteur strong { font-family: var(--serif); font-weight: 400; font-size: 28px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .compteur span { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--or-clair); }
+
+  /* Bienvenue */
+  .astuce { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; background: var(--ivoire); border: 1px solid var(--filet-or); border-radius: 14px; font-size: 13px; color: var(--encre-2); }
+  .astuce svg { flex: none; margin-top: 2px; }
+
+  /* Parcours */
+  .etapes { list-style: none; margin: 0; padding: 0; }
+  .etape { display: flex; gap: 16px; }
+  .etape__repere { display: flex; flex-direction: column; align-items: center; flex: none; width: 28px; }
+  .etape__point { width: 28px; height: 28px; border-radius: 50%; border: 2px solid rgba(34,28,23,0.2); background: var(--ivoire); display: flex; align-items: center; justify-content: center; }
+  .etape__trait { flex: 1; width: 2px; min-height: 20px; background: rgba(34,28,23,0.12); }
+  .etape:last-child .etape__trait { display: none; }
+  .etape__texte { padding-bottom: 22px; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+  .etape__nom { font-weight: 500; font-size: 16px; }
+  .etape__detail { font-size: 13px; color: var(--encre-2); }
+  .etape--faite .etape__point { background: var(--or); border-color: var(--or); }
+  .etape--faite .etape__trait { background: var(--or); }
+  .etape--en-cours .etape__point { border-color: var(--or); }
+  .etape--en-cours .etape__point::after { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--or); }
+  .badge { margin-top: 4px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--or-texte); border: 1px solid var(--filet-or); border-radius: 999px; padding: 2px 10px; }
+  .bandeau { padding: 20px 24px; border-bottom: 1px solid var(--filet); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .bandeau__points { display: flex; align-items: center; gap: 6px; }
+  .bandeau__points i { width: 12px; height: 12px; border-radius: 50%; background: var(--or); }
+  .bandeau__points b { width: 14px; height: 2px; background: var(--or); }
+
+  /* Préparer */
+  .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .duo img { width: 100%; height: 210px; object-fit: cover; border-radius: 14px; }
+  .liste { display: flex; flex-direction: column; gap: 10px; }
+  .case { display: flex; gap: 14px; align-items: flex-start; width: 100%; text-align: left; padding: 14px 16px; background: var(--creme); border: 1px solid var(--filet); border-radius: 14px; font-size: 14px; color: var(--encre); }
+  .case__boite { flex: none; width: 22px; height: 22px; margin-top: 1px; border-radius: 7px; border: 1.5px solid #8f8477; background: var(--ivoire); display: flex; align-items: center; justify-content: center; }
+  .case__boite svg { visibility: hidden; }
+  .case[aria-pressed="true"] .case__boite { background: var(--or); border-color: var(--or); }
+  .case[aria-pressed="true"] .case__boite svg { visibility: visible; }
+  .case[aria-pressed="true"] .case__texte { color: var(--encre-2); text-decoration: line-through; text-decoration-color: rgba(107, 96, 86, 0.5); }
+  .photo-legende { display: flex; flex-direction: column; gap: 12px; margin: 4px 0 0; }
+  .photo-legende img { width: 100%; height: 220px; object-fit: cover; border-radius: 14px; }
+  .photo-legende figcaption { font-size: 14px; }
+  .ligne-icone { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; }
+  .ligne-icone svg { flex: none; margin-top: 2px; }
+  .fort { font-weight: 500; }
+
+  /* Jour J */
+  .carte-tel { padding: 20px; border: 1px solid rgba(212,187,133,0.35); border-radius: 16px; display: flex; flex-direction: column; gap: 14px; }
+  .carte-tel__numero { font-family: var(--serif); font-size: 28px; line-height: 1.1; }
+  .deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .lieux { display: flex; flex-direction: column; }
+  .lieu { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid rgba(239,232,220,0.12); }
+  .lieu:last-child { border-bottom: 0; }
+  .lieu__type { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--or-clair); }
+  .lieu a { flex: none; font-size: 13px; color: var(--or-clair); }
+
+  /* Après le mariage (verrouillé) */
+  .verrou { position: relative; height: 190px; border-radius: 16px; overflow: hidden; color: var(--nuit-texte); text-decoration: none; display: block; }
+  .verrou img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .verrou--ferme img { filter: blur(14px) saturate(0.8); transform: scale(1.15); }
+  .verrou__voile { position: absolute; inset: 0; background: rgba(22,18,15,0.45); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; padding: 0 24px; }
+  .verrou__titre { font-family: var(--serif); font-size: 22px; line-height: 1.2; }
+  .verrou__detail { font-size: 13px; color: rgba(239,232,220,0.88); }
+  .tuile { display: flex; gap: 14px; align-items: center; padding: 16px; background: var(--ivoire); border-radius: 14px; }
+  .tuile svg { flex: none; }
+  .tuile span { display: flex; flex-direction: column; }
+
+  /* Après la livraison */
+  .vignette { position: relative; display: block; height: 220px; border-radius: 16px; overflow: hidden; color: var(--nuit-texte); text-decoration: none; }
+  .vignette img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .vignette__voile { position: absolute; inset: 0; background: rgba(22,18,15,0.4); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+  .vignette__lecture { width: 60px; height: 60px; border-radius: 50%; background: rgba(246,241,232,0.92); display: flex; align-items: center; justify-content: center; }
+  .vignette__titre { font-family: var(--serif); font-size: 22px; }
+  .bon { background: var(--creme); color: var(--encre); border-radius: 18px; overflow: hidden; }
+  .bon__haut { padding: 24px 22px 20px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; }
+  .bon__montant { font-family: var(--serif); font-size: 52px; line-height: 1; color: var(--or-texte); }
+  .bon__de { margin-top: 6px; font-size: 13px; font-style: italic; color: var(--encre-2); }
+  .bon__coupe { border-top: 2px dashed rgba(34,28,23,0.2); margin: 0 18px; }
+  .bon__bas { padding: 18px 22px 22px; display: flex; flex-direction: column; gap: 12px; }
+  .code { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 8px 8px 16px; border: 1px solid var(--filet-or); border-radius: 12px; background: var(--ivoire); }
+  .code strong { font-size: 17px; font-weight: 500; letter-spacing: 0.08em; overflow-wrap: anywhere; }
+  .code button { flex: none; min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--creme-2); color: var(--encre); font-weight: 500; }
+  .conditions { font-size: 12px; line-height: 1.5; color: var(--encre-2); text-align: center; }
+
+  .pied { padding: 44px 24px 56px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+  .pied img { width: 56px; height: 56px; }
+  .pied__nom { font-family: var(--serif); font-size: 20px; }
+  .pied__metier { font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--encre-2); }
+
+  .message { padding: 120px 28px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; }
+  .message img { width: 64px; height: 64px; }
+  .message h1 { font-size: 30px; }
+
+  .demo { position: fixed; z-index: 10; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; gap: 4px; padding: 5px; border-radius: 999px; background: rgba(22,18,15,0.9); box-shadow: 0 6px 24px rgba(0,0,0,0.25); }
+  .demo button { min-height: 36px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: var(--nuit-texte); font-size: 13px; white-space: nowrap; }
+  .demo button[aria-pressed="true"] { background: var(--or-clair); color: var(--nuit); }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Chargement, lien incomplet, erreur -->
+  <div class="message" id="chargement">
+    <img src="img/monogramme.svg" alt="">
+    <p class="discret">Chargement de votre page…</p>
+  </div>
+  <div class="message" id="erreur" hidden>
+    <img src="img/monogramme.svg" alt="">
+    <h1 id="erreur-titre">Page introuvable</h1>
+    <p class="discret" id="erreur-texte">Vérifiez le lien reçu par message, ou contactez-moi.</p>
+    <a class="bouton bouton--contour" href="tel:+32493385667">0493 38 56 67</a>
+  </div>
+
+  <div id="contenu" hidden>
+    <header class="hero">
+      <img class="hero__photo" src="img/accueil.jpg" alt="Une robe de mariée suspendue dans les arbres">
+      <img class="hero__sceau" src="img/sceau-clair.svg" alt="Hugo Gillard, photographie et film">
+      <div class="hero__texte">
+        <p class="hero__surtitre" id="surtitre">Votre mariage</p>
+        <h1 id="prenoms"></h1>
+        <p class="hero__sous-titre" id="sous-titre"></p>
+        <div class="compteur" id="compteur" aria-label="Compte à rebours jusqu'au mariage">
+          <div><strong id="c-jours">0</strong><span>jours</span></div>
+          <div><strong id="c-heures">00</strong><span>heures</span></div>
+          <div><strong id="c-minutes">00</strong><span>min</span></div>
+          <div><strong id="c-secondes">00</strong><span>sec</span></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== AVANT LA LIVRAISON ===== -->
+    <div id="mode-avant">
+      <section class="section" style="padding-bottom: 8px; padding-top: 32px; gap: 18px">
+        <p style="font-size: 16px">Bienvenue sur votre page. Vous y trouverez tout ce qui concerne votre reportage, jusqu'au jour J et après.</p>
+        <div class="astuce">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7f6329" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
+          <span>Astuce : ajoutez cette page à l'écran d'accueil de votre téléphone (bouton Partager, puis « Sur l'écran d'accueil »). Elle s'ouvrira comme une appli.</span>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="titre"><p class="surtitre">Étape par étape</p><h2>Votre parcours</h2></div>
+        <ol class="etapes" id="etapes"></ol>
+      </section>
+
+      <section class="section section--ivoire">
+        <div class="titre"><p class="surtitre">Pour de belles photos</p><h2>Préparer le jour J</h2></div>
+        <div class="duo">
+          <img src="img/preparatifs-1.jpg" alt="L'écrin des alliances et les bijoux de la mariée" loading="lazy">
+          <img src="img/preparatifs-2.jpg" alt="Les chaussures de la mariée et le coussin d'alliances" loading="lazy">
+        </div>
+        <p class="discret">Cochez au fur et à mesure :</p>
+        <div class="liste" id="liste"></div>
+        <figure class="photo-legende">
+          <img src="img/lumiere.jpg" alt="Une salle de réception baignée de lumière dorée" loading="lazy">
+          <figcaption><span class="fort">Le bon moment pour votre séance couple :</span> la lumière dorée, environ une heure avant le coucher du soleil. On le prévoit ensemble dans le planning.</figcaption>
+        </figure>
+        <p class="ligne-icone">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7f6329" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="5" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/><path d="M7 7l2 2M17 7l-2 2M7 17l2-2M17 17l-2-2"/></svg>
+          <span><span class="fort">Le drone :</span> des vues aériennes à la salle de réception, si la météo le permet.</span>
+        </p>
+      </section>
+
+      <section class="section section--nuit">
+        <div class="titre"><p class="surtitre">Le jour J</p><h2>Je suis là pour vous</h2></div>
+        <div class="carte-tel">
+          <p class="discret">Mon numéro direct, pour vous et vos témoins</p>
+          <p class="carte-tel__numero">0493 38 56 67</p>
+          <div class="deux">
+            <a class="bouton bouton--clair" href="tel:+32493385667">Appeler</a>
+            <a class="bouton bouton--contour" href="sms:+32493385667">Message</a>
+          </div>
+        </div>
+        <div class="lieux" id="lieux"></div>
+      </section>
+
+      <section class="section section--sable">
+        <div class="titre"><p class="surtitre">Bientôt ici</p><h2>Après le mariage</h2></div>
+        <div class="verrou verrou--ferme" id="apercu-ferme">
+          <img src="img/apercu.jpg" alt="">
+          <div class="verrou__voile">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#d4bb85" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+            <p class="verrou__titre">Votre aperçu</p>
+            <p class="verrou__detail">Disponible 48 h après le mariage</p>
+          </div>
+        </div>
+        <a class="verrou" id="apercu-ouvert" href="#" target="_blank" rel="noopener" hidden>
+          <img src="img/apercu.jpg" alt="">
+          <span class="verrou__voile">
+            <span class="verrou__titre">Votre aperçu est prêt</span>
+            <span class="bouton bouton--clair" style="min-height: 44px">Voir l'aperçu</span>
+          </span>
+        </a>
+        <div class="tuile">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7f6329" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 8"/></svg>
+          <span><span class="fort">Votre galerie complète</span><span class="discret" style="font-size: 13px">À la livraison</span></span>
+        </div>
+        <div class="tuile">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7f6329" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="1.5"/><path d="M3 12h18M12 8v13"/><path d="M12 8c-1.5-3-5-4-5-1.5S10 8 12 8zM12 8c1.5-3 5-4 5-1.5S14 8 12 8z"/></svg>
+          <span><span class="fort">Un cadeau pour vos proches</span><span class="discret" style="font-size: 13px">Se débloque à la livraison</span></span>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===== APRÈS LA LIVRAISON ===== -->
+    <div id="mode-apres" hidden>
+      <div class="bandeau">
+        <div class="bandeau__points" aria-label="Toutes les étapes sont terminées"><i></i><b></b><i></i><b></b><i></i><b></b><i></i><b></b><i></i></div>
+        <p class="discret" style="font-size: 13px; text-align: right" id="livre-le">Tout est livré</p>
+      </div>
+
+      <section class="section">
+        <div class="titre"><p class="surtitre">Vos souvenirs</p><h2>Votre galerie</h2></div>
+        <a class="vignette" id="galerie-vignette" href="#" target="_blank" rel="noopener">
+          <img src="img/galerie.jpg" alt="">
+          <span class="vignette__voile"><span class="vignette__titre">Vos photos</span></span>
+        </a>
+        <a class="bouton bouton--plein" id="galerie-bouton" href="#" target="_blank" rel="noopener" style="min-height: 52px">
+          Ouvrir votre galerie
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>
+        </a>
+        <p class="discret" style="font-size: 13px; line-height: 1.5; text-align: center">Votre galerie privée sur Pixieset : toutes vos photos en haute définition, à télécharger et à partager.</p>
+        <a class="vignette" id="film" href="#" target="_blank" rel="noopener" hidden>
+          <img src="img/film.jpg" alt="">
+          <span class="vignette__voile">
+            <span class="vignette__lecture"><svg width="22" height="22" viewBox="0 0 24 24" fill="#221c17" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="vignette__titre">Regarder votre film</span>
+          </span>
+        </a>
+      </section>
+
+      <section class="section section--nuit" style="padding-block: 44px">
+        <div class="titre">
+          <p class="surtitre">À partager</p>
+          <h2>Un cadeau pour vos proches</h2>
+          <p class="discret">Un ami ou un proche se marie bientôt ? Offrez-lui ce bon de votre part.</p>
+        </div>
+        <div class="bon">
+          <div class="bon__haut">
+            <img src="img/monogramme.svg" alt="" style="width: 40px; height: 40px; margin-bottom: 6px">
+            <p class="bon__montant" id="bon-montant">100 €</p>
+            <p style="font-size: 14px">offerts sur un reportage photo ou un film de mariage</p>
+            <p class="bon__de" id="bon-de"></p>
+          </div>
+          <div class="bon__coupe"></div>
+          <div class="bon__bas">
+            <div class="code"><strong id="bon-code"></strong><button type="button" id="bon-copier">Copier</button></div>
+            <button type="button" class="bouton bouton--or" id="bon-partager" style="width: 100%">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
+              <span id="bon-partager-texte">Partager le bon</span>
+            </button>
+            <p class="conditions" id="bon-conditions">Valable 12 mois · pour les nouveaux clients · une réduction par réservation</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" style="gap: 14px">
+        <h2 style="font-size: 28px; line-height: 1.15">Votre avis compte</h2>
+        <p class="discret" style="font-size: 15px">Si vous avez aimé l'expérience, laissez-moi quelques mots sur Google. Ça prend une minute et ça m'aide énormément.</p>
+        <a class="bouton bouton--contour" id="avis" href="#" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7f6329" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg>
+          Laisser un avis
+        </a>
+      </section>
+    </div>
+
+    <footer class="pied">
+      <img src="img/monogramme.svg" alt="Monogramme HG">
+      <p class="pied__nom">Hugo Gillard</p>
+      <p class="pied__metier">Photographie · Film</p>
+      <p style="font-size: 14px"><a href="https://www.instagram.com/hugogillardpro">@hugogillardpro</a> · <a href="https://hugogillardpro.com/">hugogillardpro.com</a></p>
+    </footer>
+  </div>
+
+  <div class="demo" id="demo" hidden role="group" aria-label="Démo : choisir l'étape">
+    <button type="button" data-etat="avant">Avant</button>
+    <button type="button" data-etat="apercu">Aperçu prêt</button>
+    <button type="button" data-etat="livre">Livré</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  // ===== RÉGLAGES =====
+  var CONFIG = {
+    // URL du script Google (Déployer › Application Web), qui se termine par /exec.
+    // Tant qu'elle est vide, la page s'affiche en mode démo. Ajouter ?demo à l'adresse montre aussi la démo.
+    api: 'https://script.google.com/macros/s/AKfycbz77klWtwvbzehNQ-vtHEzjpD0cVIYGKl4HcQgFXpbXdujmjcHx6-PJO03RuWDja1H0BA/exec',
+    // Lien vers ta fiche Google pour les avis. Mieux : le lien direct « Demander des avis » de ta fiche.
+    avis: 'https://maps.google.com/?cid=8450977257613030765',
+    site: 'https://hugogillardpro.com/'
+  };
+
+  var LISTE = [
+    'La liste des photos de groupe : famille, témoins, amis',
+    'Un proche qui connaît tout le monde pour rassembler les groupes',
+    'Une pièce lumineuse et rangée pour les préparatifs',
+    '30 à 45 minutes pour votre séance couple',
+    'Les alliances, le faire-part et les petits détails à portée de main'
+  ];
+
+  var DEMO = {
+    avant: { code: 'demo', prenoms: 'Julie & Thomas', date: '2027-06-12', acompte: true, appel: true, planning: false, livre: false,
+      preparatifs_lieu: 'Adresse des préparatifs', preparatifs_heure: '10:00', ceremonie_lieu: 'Lieu de la cérémonie', ceremonie_heure: '14:00',
+      reception_lieu: 'Salle de réception', reception_heure: '18:00', lien_apercu: '', lien_galerie: '', lien_film: '', date_livraison: '', montant_bon: 100 },
+    apercu: { code: 'demo', prenoms: 'Julie & Thomas', date: '2026-11-28', acompte: true, appel: true, planning: true, livre: false,
+      preparatifs_lieu: 'Adresse des préparatifs', preparatifs_heure: '10:00', ceremonie_lieu: 'Lieu de la cérémonie', ceremonie_heure: '14:00',
+      reception_lieu: 'Salle de réception', reception_heure: '18:00', lien_apercu: 'https://pixieset.com', lien_galerie: '', lien_film: '', date_livraison: '', montant_bon: 100 },
+    livre: { code: 'demo', prenoms: 'Julie & Thomas', date: '2026-09-12', acompte: true, appel: true, planning: true, livre: true,
+      lien_apercu: 'https://pixieset.com', lien_galerie: 'https://pixieset.com', lien_film: 'https://www.youtube.com', date_livraison: '2026-11-20', montant_bon: 100 }
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var params = new URLSearchParams(location.search);
+  var code = (params.get('c') || '').trim().toLowerCase();
+  var enDemo = params.has('demo') || !CONFIG.api;
+  var minuteur = null;
+
+  function lien(url) {
+    url = String(url || '').trim();
+    return /^https:\/\//i.test(url) ? url : '';
+  }
+  function dateDe(texte, heure) {
+    var d = String(texte || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!d) return null;
+    var h = String(heure || '').match(/(\d{1,2})\s*[:hH]\s*(\d{2})?/);
+    return new Date(+d[1], +d[2] - 1, +d[3], h ? +h[1] : 14, h && h[2] ? +h[2] : 0);
+  }
+  function jolieDate(date, avecJour) {
+    var t = date.toLocaleDateString('fr-BE', avecJour ? { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' } : { day: 'numeric', month: 'long', year: 'numeric' });
+    return t.charAt(0).toUpperCase() + t.slice(1);
+  }
+  function deux(n) { return (n < 10 ? '0' : '') + n; }
+  function el(tag, classe, texte) {
+    var e = document.createElement(tag);
+    if (classe) e.className = classe;
+    if (texte != null) e.textContent = texte;
+    return e;
+  }
+  function afficher(id) {
+    ['chargement', 'erreur', 'contenu'].forEach(function (x) { $(x).hidden = x !== id; });
+  }
+  function erreur(titre, texte) {
+    $('erreur-titre').textContent = titre;
+    $('erreur-texte').textContent = texte;
+    afficher('erreur');
+  }
+
+  function remplir(c) {
+    var mariage = dateDe(c.date, c.ceremonie_heure);
+    var maintenant = new Date();
+    var passe = mariage ? maintenant >= mariage : false;
+    var livre = c.livre === true;
+    var prenoms = String(c.prenoms || '').trim() || 'Votre mariage';
+
+    // Titre : « Julie & Thomas » avec le & en italique doré
+    var h1 = $('prenoms');
+    h1.textContent = '';
+    prenoms.split('&').forEach(function (morceau, i) {
+      if (i > 0) h1.appendChild(el('span', 'amp', '&'));
+      h1.appendChild(document.createTextNode(i > 0 ? ' ' + morceau.trim() : morceau.trim() + ' '));
+    });
+    document.title = prenoms + ' · Hugo Gillard';
+
+    $('mode-avant').hidden = livre;
+    $('mode-apres').hidden = !livre;
+
+    // En-tête et compte à rebours
+    clearInterval(minuteur);
+    $('compteur').hidden = !mariage || passe || livre;
+    if (livre) {
+      $('surtitre').textContent = mariage ? 'Mariés le ' + jolieDate(mariage).toLowerCase() : 'Votre mariage';
+      $('sous-titre').textContent = 'Votre galerie est prête.';
+    } else if (passe) {
+      $('surtitre').textContent = 'Votre mariage';
+      $('sous-titre').textContent = 'Merci pour cette belle journée. Vos photos arrivent bientôt.';
+    } else {
+      $('surtitre').textContent = 'Votre mariage';
+      $('sous-titre').textContent = mariage ? jolieDate(mariage, true) : '';
+      if (mariage) {
+        var tic = function () {
+          var s = Math.max(0, Math.floor((mariage - new Date()) / 1000));
+          $('c-jours').textContent = Math.floor(s / 86400);
+          $('c-heures').textContent = deux(Math.floor(s % 86400 / 3600));
+          $('c-minutes').textContent = deux(Math.floor(s % 3600 / 60));
+          $('c-secondes').textContent = deux(s % 60);
+          if (s === 0) { clearInterval(minuteur); remplir(c); }
+        };
+        tic();
+        minuteur = setInterval(tic, 1000);
+      }
+    }
+
+    if (!livre) remplirAvant(c, mariage, passe);
+    else remplirApres(c, prenoms);
+  }
+
+  function remplirAvant(c, mariage, passe) {
+    // Parcours
+    var etapes = [
+      { nom: 'Acompte reçu', detail: 'Votre date est bloquée rien que pour vous.', fait: c.acompte === true },
+      { nom: 'Appel de préparation', detail: 'On fait connaissance et on parle de votre journée.', fait: c.appel === true },
+      { nom: 'Planning de la journée', detail: 'Le déroulé heure par heure, pour ne rien manquer.', fait: c.planning === true },
+      { nom: 'Le jour J', detail: mariage ? jolieDate(mariage, true) : 'La date de votre mariage', fait: passe, jourJ: true },
+      { nom: 'Livraison', detail: 'Un aperçu 48 h après le mariage, puis votre galerie complète.', fait: false }
+    ];
+    var enCours = -1;
+    etapes.forEach(function (e, i) { if (!e.fait && enCours === -1) enCours = i; });
+    var ol = $('etapes');
+    ol.textContent = '';
+    etapes.forEach(function (e, i) {
+      var li = el('li', 'etape' + (e.fait ? ' etape--faite' : i === enCours ? ' etape--en-cours' : ''));
+      var repere = el('div', 'etape__repere');
+      var point = el('span', 'etape__point');
+      if (e.fait) point.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fbf8f2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+      repere.appendChild(point);
+      repere.appendChild(el('span', 'etape__trait'));
+      var texte = el('div', 'etape__texte');
+      texte.appendChild(el('p', 'etape__nom', e.nom));
+      texte.appendChild(el('p', 'etape__detail', e.detail));
+      if (i === enCours) {
+        var badge = 'En cours';
+        if (e.jourJ && mariage) {
+          var jours = Math.ceil((mariage - new Date()) / 86400000);
+          badge = jours > 1 ? 'Dans ' + jours + ' jours' : 'C\'est bientôt';
+        }
+        texte.appendChild(el('span', 'badge', badge));
+      }
+      li.appendChild(repere);
+      li.appendChild(texte);
+      ol.appendChild(li);
+    });
+
+    // Check-list (gardée sur le téléphone du couple)
+    var cle = 'hg-liste-' + (c.code || 'demo');
+    var coches = {};
+    try { coches = JSON.parse(localStorage.getItem(cle) || '{}') || {}; } catch (e) { coches = {}; }
+    var liste = $('liste');
+    liste.textContent = '';
+    LISTE.forEach(function (texte, i) {
+      var b = el('button', 'case');
+      b.type = 'button';
+      b.setAttribute('aria-pressed', coches[i] ? 'true' : 'false');
+      var boite = el('span', 'case__boite');
+      boite.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fbf8f2" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+      b.appendChild(boite);
+      b.appendChild(el('span', 'case__texte', texte));
+      b.addEventListener('click', function () {
+        coches[i] = !coches[i];
+        b.setAttribute('aria-pressed', coches[i] ? 'true' : 'false');
+        try { localStorage.setItem(cle, JSON.stringify(coches)); } catch (e) {}
+      });
+      liste.appendChild(b);
+    });
+
+    // Lieux du jour J
+    var lieux = $('lieux');
+    lieux.textContent = '';
+    [['Préparatifs', c.preparatifs_lieu, c.preparatifs_heure, 'j\'arrive à '],
+     ['Cérémonie', c.ceremonie_lieu, c.ceremonie_heure, ''],
+     ['Réception', c.reception_lieu, c.reception_heure, '']].forEach(function (l) {
+      var adresse = String(l[1] || '').trim();
+      if (!adresse) return;
+      var heure = String(l[2] || '').trim();
+      var ligne = el('div', 'lieu');
+      var bloc = el('div');
+      bloc.appendChild(el('p', 'lieu__type', l[0]));
+      bloc.appendChild(el('p', null, adresse + (heure ? ' · ' + l[3] + heure : '')));
+      var a = el('a', null, 'Itinéraire');
+      a.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(adresse);
+      a.target = '_blank';
+      a.rel = 'noopener';
+      ligne.appendChild(bloc);
+      ligne.appendChild(a);
+      lieux.appendChild(ligne);
+    });
+    lieux.hidden = !lieux.children.length;
+
+    // Aperçu
+    var apercu = lien(c.lien_apercu);
+    $('apercu-ferme').hidden = !!apercu;
+    $('apercu-ouvert').hidden = !apercu;
+    if (apercu) $('apercu-ouvert').href = apercu;
+  }
+
+  function remplirApres(c, prenoms) {
+    var livraison = dateDe(c.date_livraison, '12:00');
+    $('livre-le').textContent = livraison ? 'Livré le ' + jolieDate(livraison).toLowerCase() : 'Tout est livré';
+
+    var galerie = lien(c.lien_galerie);
+    ['galerie-vignette', 'galerie-bouton'].forEach(function (id) {
+      $(id).hidden = !galerie;
+      if (galerie) $(id).href = galerie;
+    });
+    var film = lien(c.lien_film);
+    $('film').hidden = !film;
+    if (film) $('film').href = film;
+
+    var montant = parseInt(c.montant_bon, 10);
+    if (!(montant > 0)) montant = 100;
+    var codeBon = prenoms.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[^A-Z]/g, '') + montant;
+    $('bon-montant').textContent = montant + ' €';
+    $('bon-de').textContent = 'De la part de ' + prenoms;
+    $('bon-code').textContent = codeBon;
+
+    var validite = 'Valable 12 mois';
+    if (livraison) {
+      var fin = new Date(livraison);
+      fin.setFullYear(fin.getFullYear() + 1);
+      validite = 'Valable jusqu\'au ' + jolieDate(fin).toLowerCase();
+    }
+    $('bon-conditions').textContent = validite + ' · pour les nouveaux clients · une réduction par réservation';
+
+    var message = prenoms + ' vous offrent ' + montant + ' € sur un reportage photo ou un film de mariage avec Hugo Gillard. Code : ' + codeBon + '. ' + validite + ', pour une nouvelle réservation.';
+
+    function copier(texte, bouton, label, fait) {
+      var ok = function () { bouton.textContent = fait; setTimeout(function () { bouton.textContent = label; }, 2500); };
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(texte).then(ok, ok);
+        else ok();
+      } catch (e) { ok(); }
+    }
+    $('bon-copier').onclick = function () { copier(codeBon, $('bon-copier'), 'Copier', 'Copié'); };
+    $('bon-partager').onclick = function () {
+      if (navigator.share) {
+        navigator.share({ title: 'Un cadeau pour votre mariage', text: message, url: CONFIG.site }).catch(function (err) {
+          if (!err || err.name !== 'AbortError') copier(message + ' ' + CONFIG.site, $('bon-partager-texte'), 'Partager le bon', 'Message copié, collez-le où vous voulez');
+        });
+      } else {
+        copier(message + ' ' + CONFIG.site, $('bon-partager-texte'), 'Partager le bon', 'Message copié, collez-le où vous voulez');
+      }
+    };
+
+    $('avis').href = CONFIG.avis;
+  }
+
+  // Démo : barre pour passer d'une étape à l'autre
+  function demo(etat) {
+    if (!DEMO[etat]) etat = 'avant';
+    Array.prototype.forEach.call($('demo').querySelectorAll('button'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-etat') === etat ? 'true' : 'false');
+    });
+    remplir(DEMO[etat]);
+    afficher('contenu');
+  }
+
+  if (enDemo) {
+    $('demo').hidden = false;
+    $('demo').addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (b) { demo(b.getAttribute('data-etat')); window.scrollTo(0, 0); }
+    });
+    demo(params.get('demo'));
+  } else if (!code) {
+    erreur('Lien incomplet', 'Il manque une partie du lien. Utilisez le lien exact reçu par message, ou contactez-moi.');
+  } else {
+    fetch(CONFIG.api + '?code=' + encodeURIComponent(code))
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d && d.ok && d.couple) { remplir(d.couple); afficher('contenu'); }
+        else erreur('Page introuvable', 'Ce lien ne correspond à aucun mariage. Vérifiez le lien reçu par message, ou contactez-moi.');
+      })
+      .catch(function () {
+        erreur('Petit souci de connexion', 'Impossible de charger votre page pour le moment. Réessayez dans un instant, ou contactez-moi.');
+      });
+  }
+})();
+</script>
+</body>
+</html>
