@@ -100,7 +100,7 @@
   .case[aria-pressed="true"] .case__boite svg { visibility: visible; }
   .case[aria-pressed="true"] .case__texte { color: var(--encre-2); text-decoration: line-through; text-decoration-color: rgba(107, 96, 86, 0.5); }
   .photo-legende { display: flex; flex-direction: column; gap: 12px; margin: 4px 0 0; }
-  .photo-legende img { width: 100%; height: 220px; object-fit: cover; border-radius: 14px; }
+  .photo-legende img { width: 100%; height: auto; border-radius: 14px; }
   .photo-legende figcaption { font-size: 14px; }
   .ligne-icone { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; }
   .ligne-icone svg { flex: none; margin-top: 2px; }
@@ -170,7 +170,7 @@
     <img src="img/monogramme.svg" alt="">
     <h1 id="erreur-titre">Page introuvable</h1>
     <p class="discret" id="erreur-texte">Vérifiez le lien reçu par message, ou contactez-moi.</p>
-    <a class="bouton bouton--contour" href="tel:+32493385667">0493 38 56 67</a>
+    <a class="bouton bouton--contour" id="tel-erreur" href="tel:+32493385667">0493 38 56 67</a>
   </div>
 
   <div id="contenu" hidden>
@@ -193,7 +193,7 @@
     <!-- ===== AVANT LA LIVRAISON ===== -->
     <div id="mode-avant">
       <section class="section" style="padding-bottom: 8px; padding-top: 32px; gap: 18px">
-        <p style="font-size: 16px">Bienvenue sur votre page. Vous y trouverez tout ce qui concerne votre reportage, jusqu'au jour J et après.</p>
+        <p style="font-size: 16px" id="bienvenue">Bienvenue sur votre page. Vous y trouverez tout ce qui concerne votre reportage, jusqu'au jour J et après.</p>
         <div class="astuce">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7f6329" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
           <span>Astuce : ajoutez cette page à l'écran d'accueil de votre téléphone (bouton Partager, puis « Sur l'écran d'accueil »). Elle s'ouvrira comme une appli.</span>
@@ -214,7 +214,7 @@
         <p class="discret">Cochez au fur et à mesure :</p>
         <div class="liste" id="liste"></div>
         <figure class="photo-legende">
-          <img src="img/lumiere.jpg" alt="Une salle de réception baignée de lumière dorée" loading="lazy">
+          <img src="img/lumiere.jpg" alt="Les mariés s'embrassent dans un champ, au coucher du soleil" loading="lazy">
           <figcaption><span class="fort">Le bon moment pour votre séance couple :</span> la lumière dorée, environ une heure avant le coucher du soleil. On le prévoit ensemble dans le planning.</figcaption>
         </figure>
         <p class="ligne-icone">
@@ -227,10 +227,10 @@
         <div class="titre"><p class="surtitre">Le jour J</p><h2>Je suis là pour vous</h2></div>
         <div class="carte-tel">
           <p class="discret">Mon numéro direct, pour vous et vos témoins</p>
-          <p class="carte-tel__numero">0493 38 56 67</p>
+          <p class="carte-tel__numero" id="tel-numero">0493 38 56 67</p>
           <div class="deux">
-            <a class="bouton bouton--clair" href="tel:+32493385667">Appeler</a>
-            <a class="bouton bouton--contour" href="sms:+32493385667">Message</a>
+            <a class="bouton bouton--clair" id="tel-appeler" href="tel:+32493385667">Appeler</a>
+            <a class="bouton bouton--contour" id="tel-message" href="sms:+32493385667">Message</a>
           </div>
         </div>
         <div class="lieux" id="lieux"></div>
@@ -243,7 +243,7 @@
           <div class="verrou__voile">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#d4bb85" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
             <p class="verrou__titre">Votre aperçu</p>
-            <p class="verrou__detail">Disponible 48 h après le mariage</p>
+            <p class="verrou__detail">Il apparaîtra ici dès qu'il sera prêt</p>
           </div>
         </div>
         <a class="verrou" id="apercu-ouvert" href="#" target="_blank" rel="noopener" hidden>
@@ -273,21 +273,14 @@
 
       <section class="section">
         <div class="titre"><p class="surtitre">Vos souvenirs</p><h2>Votre galerie</h2></div>
-        <a class="vignette" id="galerie-vignette" href="#" target="_blank" rel="noopener">
-          <img src="img/galerie.jpg" alt="">
-          <span class="vignette__voile"><span class="vignette__titre">Vos photos</span></span>
-        </a>
         <a class="bouton bouton--plein" id="galerie-bouton" href="#" target="_blank" rel="noopener" style="min-height: 52px">
           Ouvrir votre galerie
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>
         </a>
         <p class="discret" style="font-size: 13px; line-height: 1.5; text-align: center">Votre galerie privée sur Pixieset : toutes vos photos en haute définition, à télécharger et à partager.</p>
-        <a class="vignette" id="film" href="#" target="_blank" rel="noopener" hidden>
-          <img src="img/film.jpg" alt="">
-          <span class="vignette__voile">
-            <span class="vignette__lecture"><svg width="22" height="22" viewBox="0 0 24 24" fill="#221c17" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-            <span class="vignette__titre">Regarder votre film</span>
-          </span>
+        <a class="bouton bouton--contour" id="film" href="#" target="_blank" rel="noopener" hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+          Regarder votre film
         </a>
       </section>
 
@@ -350,8 +343,8 @@
     // URL du script Google (Déployer › Application Web), qui se termine par /exec.
     // Tant qu'elle est vide, la page s'affiche en mode démo. Ajouter ?demo à l'adresse montre aussi la démo.
     api: 'https://script.google.com/macros/s/AKfycbz77klWtwvbzehNQ-vtHEzjpD0cVIYGKl4HcQgFXpbXdujmjcHx6-PJO03RuWDja1H0BA/exec',
-    // Lien vers ta fiche Google pour les avis. Mieux : le lien direct « Demander des avis » de ta fiche.
-    avis: 'https://maps.google.com/?cid=8450977257613030765',
+    // Lien direct : ouvre la fenêtre « Écrire un avis » de ta fiche Google.
+    avis: 'https://search.google.com/local/writereview?placeid=ChIJU2dF-P1DeIYRbfXtZArnR3U',
     site: 'https://hugogillardpro.com/'
   };
 
@@ -374,7 +367,26 @@
       lien_apercu: 'https://pixieset.com', lien_galerie: 'https://pixieset.com', lien_film: 'https://www.youtube.com', date_livraison: '2026-11-20', montant_bon: 100 }
   };
 
+  var REG = {};
   var $ = function (id) { return document.getElementById(id); };
+
+  // Réglages communs à tous les couples (onglet « Réglages » du tableau)
+  function appliquerReglages(r) {
+    REG = r || {};
+    if (REG.bienvenue) $('bienvenue').textContent = REG.bienvenue;
+    if (REG.telephone) {
+      var brut = REG.telephone.replace(/[^\d+]/g, '');
+      var intl = /^00/.test(brut) ? '+' + brut.slice(2) : /^0/.test(brut) ? '+32' + brut.slice(1) : brut;
+      $('tel-numero').textContent = REG.telephone;
+      $('tel-erreur').textContent = REG.telephone;
+      $('tel-appeler').href = 'tel:' + intl;
+      $('tel-erreur').href = 'tel:' + intl;
+      $('tel-message').href = 'sms:' + intl;
+    }
+    var liste = [1, 2, 3, 4, 5, 6].map(function (i) { return String(REG['checklist_' + i] || '').trim(); }).filter(Boolean);
+    if (liste.length) LISTE = liste;
+    if (lien(REG.lien_avis)) CONFIG.avis = lien(REG.lien_avis);
+  }
   var params = new URLSearchParams(location.search);
   var code = (params.get('c') || '').trim().toLowerCase();
   var enDemo = params.has('demo') || !CONFIG.api;
@@ -383,6 +395,12 @@
   function lien(url) {
     url = String(url || '').trim();
     return /^https:\/\//i.test(url) ? url : '';
+  }
+  // Photo de couverture : lien direct d'une image (Pixieset…) ou lien de partage Google Drive
+  function photo(url) {
+    url = lien(url);
+    var drive = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?.*id=)([\w-]+)/);
+    return drive ? 'https://lh3.googleusercontent.com/d/' + drive[1] : url;
   }
   function dateDe(texte, heure) {
     var d = String(texte || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
@@ -426,6 +444,14 @@
     });
     document.title = prenoms + ' · Hugo Gillard';
 
+    // Photo du haut : celle du couple si elle est dans le tableau, sinon la photo par défaut
+    var hero = document.querySelector('.hero__photo');
+    var couverture = photo(c.photo_couverture);
+    hero.onerror = function () { hero.onerror = null; hero.src = 'img/accueil.jpg'; hero.style.objectPosition = ''; };
+    hero.src = couverture || 'img/accueil.jpg';
+    hero.alt = couverture ? 'Photo de ' + prenoms : 'Une robe de mariée suspendue dans les arbres';
+    hero.style.objectPosition = couverture ? '50% 30%' : '';
+
     $('mode-avant').hidden = livre;
     $('mode-apres').hidden = !livre;
 
@@ -466,7 +492,7 @@
       { nom: 'Appel de préparation', detail: 'On fait connaissance et on parle de votre journée.', fait: c.appel === true },
       { nom: 'Planning de la journée', detail: 'Le déroulé heure par heure, pour ne rien manquer.', fait: c.planning === true },
       { nom: 'Le jour J', detail: mariage ? jolieDate(mariage, true) : 'La date de votre mariage', fait: passe, jourJ: true },
-      { nom: 'Livraison', detail: 'Un aperçu 48 h après le mariage, puis votre galerie complète.', fait: false }
+      { nom: 'Livraison', detail: 'Un premier aperçu, puis votre galerie complète.', fait: false }
     ];
     var enCours = -1;
     etapes.forEach(function (e, i) { if (!e.fait && enCours === -1) enCours = i; });
@@ -552,7 +578,7 @@
     $('livre-le').textContent = livraison ? 'Livré le ' + jolieDate(livraison).toLowerCase() : 'Tout est livré';
 
     var galerie = lien(c.lien_galerie);
-    ['galerie-vignette', 'galerie-bouton'].forEach(function (id) {
+    ['galerie-bouton'].forEach(function (id) {
       $(id).hidden = !galerie;
       if (galerie) $(id).href = galerie;
     });
@@ -561,21 +587,25 @@
     if (film) $('film').href = film;
 
     var montant = parseInt(c.montant_bon, 10);
+    if (!(montant > 0)) montant = parseInt(REG.montant_bon, 10);
     if (!(montant > 0)) montant = 100;
-    var codeBon = prenoms.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[^A-Z]/g, '') + montant;
+    var de = String(c.bon_de || '').trim() || prenoms;
+    var codeBon = String(c.bon_code || '').trim().toUpperCase() || prenoms.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[^A-Z]/g, '') + montant;
     $('bon-montant').textContent = montant + ' €';
-    $('bon-de').textContent = 'De la part de ' + prenoms;
+    $('bon-de').textContent = 'De la part de ' + de;
     $('bon-code').textContent = codeBon;
 
-    var validite = 'Valable 12 mois';
+    var mois = parseInt(REG.validite_bon, 10);
+    if (!(mois > 0)) mois = 12;
+    var validite = 'Valable ' + mois + ' mois';
     if (livraison) {
       var fin = new Date(livraison);
-      fin.setFullYear(fin.getFullYear() + 1);
+      fin.setMonth(fin.getMonth() + mois);
       validite = 'Valable jusqu\'au ' + jolieDate(fin).toLowerCase();
     }
     $('bon-conditions').textContent = validite + ' · pour les nouveaux clients · une réduction par réservation';
 
-    var message = prenoms + ' vous offrent ' + montant + ' € sur un reportage photo ou un film de mariage avec Hugo Gillard. Code : ' + codeBon + '. ' + validite + ', pour une nouvelle réservation.';
+    var message = de + ' vous offrent ' + montant + ' € sur un reportage photo ou un film de mariage avec Hugo Gillard. Code : ' + codeBon + '. ' + validite + ', pour une nouvelle réservation.';
 
     function copier(texte, bouton, label, fait) {
       var ok = function () { bouton.textContent = fait; setTimeout(function () { bouton.textContent = label; }, 2500); };
@@ -621,7 +651,7 @@
     fetch(CONFIG.api + '?code=' + encodeURIComponent(code))
       .then(function (r) { return r.json(); })
       .then(function (d) {
-        if (d && d.ok && d.couple) { remplir(d.couple); afficher('contenu'); }
+        if (d && d.ok && d.couple) { appliquerReglages(d.reglages); remplir(d.couple); afficher('contenu'); }
         else erreur('Page introuvable', 'Ce lien ne correspond à aucun mariage. Vérifiez le lien reçu par message, ou contactez-moi.');
       })
       .catch(function () {
