@@ -156,6 +156,88 @@
   .demo { position: fixed; z-index: 10; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; gap: 4px; padding: 5px; border-radius: 999px; background: rgba(22,18,15,0.9); box-shadow: 0 6px 24px rgba(0,0,0,0.25); }
   .demo button { min-height: 36px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: var(--nuit-texte); font-size: 13px; white-space: nowrap; }
   .demo button[aria-pressed="true"] { background: var(--or-clair); color: var(--nuit); }
+  /* ===== ORDINATEUR (écrans larges) : le téléphone n'est pas concerné ===== */
+  @media (min-width: 900px) {
+    body { font-size: 17px; }
+    .page { max-width: none; }
+    .section, .bandeau { padding-inline: max(48px, calc((100% - 1120px) / 2)); }
+    .section { padding-block: 88px; gap: 32px; }
+    .titre { gap: 10px; }
+    .titre h2 { font-size: 46px; }
+    .surtitre { font-size: 12px; }
+    .discret { font-size: 16px; }
+
+    /* En-tête : texte à gauche, photo à droite */
+    .hero { height: min(820px, 92vh); min-height: 600px; background: var(--nuit); }
+    .hero__photo { left: 50%; right: 0; width: 50%; }
+    .hero::after { left: 50%; background: linear-gradient(90deg, rgba(22,18,15,0.55) 0%, rgba(22,18,15,0) 28%); }
+    .hero__sceau { left: 25%; top: 48px; width: 96px; height: 96px; }
+    .hero__texte { left: 0; right: 50%; top: 150px; bottom: 40px; padding: 0 48px; justify-content: center; gap: 16px; }
+    .hero__surtitre { font-size: 13px; }
+    .hero h1 { font-size: clamp(48px, 5.4vw, 80px); overflow-wrap: break-word; }
+    .hero__sous-titre { font-size: 19px; }
+    .compteur { max-width: 460px; gap: 12px; margin-top: 20px; }
+    .compteur div { padding: 16px 0 12px; }
+    .compteur strong { font-size: 38px; }
+    .compteur span { font-size: 11px; }
+
+    /* Avant la livraison */
+    #mode-avant > .section:nth-of-type(1) { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 56px !important; padding-block: 64px 0 !important; }
+    #bienvenue { font-size: 20px !important; }
+    .astuce { font-size: 15px; padding: 18px 20px; }
+
+    .etapes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .etape { flex-direction: column; gap: 16px; }
+    .etape__repere { flex-direction: row; width: 100%; }
+    .etape__point { width: 32px; height: 32px; flex: none; }
+    .etape__trait { width: auto; height: 2px; min-height: 0; }
+    .etape__texte { padding: 0 20px 0 0; gap: 4px; }
+    .etape__nom { font-size: 18px; }
+    .etape__detail { font-size: 15px; }
+    .badge { margin-top: 8px; font-size: 12px; }
+
+    .section--ivoire { display: grid; grid-template-columns: 1fr 1fr; column-gap: 64px; row-gap: 24px; grid-template-rows: auto auto auto 1fr; align-items: start; }
+    .section--ivoire > .titre { grid-column: 1 / -1; }
+    .section--ivoire > .duo { grid-column: 1; grid-row: 2 / 5; gap: 16px; }
+    .section--ivoire > .discret { grid-column: 2; grid-row: 2; }
+    .section--ivoire > .liste { grid-column: 2; grid-row: 3; }
+    .section--ivoire > .ligne-icone { grid-column: 2; grid-row: 4; }
+    .section--ivoire > .photo-legende { grid-column: 1 / -1; grid-row: 5; display: grid; grid-template-columns: 1.4fr 1fr; align-items: center; gap: 64px; margin-top: 32px; }
+    .duo img { height: 460px; }
+    .photo-legende img { height: 420px; object-fit: cover; }
+    .photo-legende figcaption { font-size: 18px; }
+    .photo-legende figcaption .fort { display: block; margin-bottom: 8px; font-family: var(--serif); font-weight: 400; font-size: 26px; line-height: 1.25; }
+    .case { font-size: 16px; padding: 16px 18px; }
+    .case:hover { border-color: var(--filet-or); }
+    .ligne-icone { font-size: 16px; }
+
+    #mode-avant > .section--nuit { display: grid; grid-template-columns: 1fr 1fr; column-gap: 64px; align-items: center; }
+    #mode-avant > .section--nuit > .titre { grid-column: 1 / -1; }
+    #mode-avant > .section--nuit:has(> .lieux[hidden]) > .titre { grid-column: 1; }
+    .carte-tel { padding: 32px; }
+    .carte-tel__numero { font-size: 38px; }
+    .lieu { padding: 20px 0; }
+    .lieu a { font-size: 15px; }
+
+    .section--sable { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; }
+    .section--sable > .titre { grid-column: 1 / -1; margin-bottom: 8px; }
+    .section--sable > .verrou { grid-column: 1; grid-row: 2 / 4; height: 340px; }
+    .verrou__titre { font-size: 30px; }
+    .verrou__detail { font-size: 15px; }
+    .tuile { grid-column: 2; padding: 24px; gap: 20px; }
+
+    /* Après la livraison */
+    #mode-apres > .section:nth-of-type(1), #mode-apres > .section:nth-of-type(3) { align-items: center; text-align: center; }
+    #mode-apres > .section:nth-of-type(1) .bouton { width: 100%; max-width: 420px; }
+    #mode-apres > .section:nth-of-type(3) .discret { max-width: 560px; }
+    #mode-apres > .section:nth-of-type(3) h2 { font-size: 40px !important; }
+    #mode-apres > .section--nuit { display: grid; grid-template-columns: 1fr 460px; column-gap: 80px; align-items: center; padding-block: 88px !important; }
+    #mode-apres > .section--nuit .discret { font-size: 18px; }
+
+    .bouton { transition: opacity 0.2s; }
+    .bouton:hover { opacity: 0.86; }
+    .pied { padding-block: 64px 72px; }
+  }
 </style>
 </head>
 <body>
@@ -215,7 +297,7 @@
         <div class="liste" id="liste"></div>
         <figure class="photo-legende">
           <img src="img/lumiere.jpg" alt="Les mariés marchent main dans la main sur l'herbe, au coucher du soleil" loading="lazy">
-          <figcaption><span class="fort">Le bon moment pour votre séance couple :</span> la lumière dorée, environ une heure avant le coucher du soleil. On le prévoit ensemble dans le planning.</figcaption>
+          <figcaption><span class="fort">Le bon moment pour votre séance couple&nbsp;:</span> la lumière dorée, environ une heure avant le coucher du soleil. On le prévoit ensemble dans le planning.</figcaption>
         </figure>
         <p class="ligne-icone">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7f6329" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="5" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/><path d="M7 7l2 2M17 7l-2 2M7 17l2-2M17 17l-2-2"/></svg>
