@@ -28,7 +28,9 @@ export const metadata: Metadata = {
 
 export default function Accueil() {
   const mariages = getMariages();
-  const recents = mariages.slice(0, 5);
+  // Les plus récents, avec les mariages qu'Hugo veut toujours montrer sur l'accueil (même sans date).
+  const choisis = mariages.filter((m) => accueil.mariagesChoisis.includes(m.slug));
+  const recents = [...mariages.filter((m) => !choisis.includes(m)).slice(0, 5 - choisis.length), ...choisis];
   const grande = img(accueil.apropos.grande);
   const petite = img(accueil.apropos.petite);
   const vignettes = new Map(films.map((f) => [f.id, img(`/img/films/${f.id}`)]));
