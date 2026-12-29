@@ -18,9 +18,6 @@ photos:
   - src: ./laura-alexis-chauffeur-voiture.jpg
     chapitre: "Les préparatifs"
     alt: "Le chauffeur en manteau noir et casquette marche à côté de la voiture ancienne, sur une allée pavée bordée d'arbres"
-  - src: ./laura-alexis-document-roule.jpg
-    chapitre: "La cérémonie"
-    alt: "Laura en robe blanche aux côtés d'Alexis et d'un homme en costume beige tenant un document roulé, dans une pièce vitrée"
   - src: ./laura-alexis-nez-contre-nez.jpg
     chapitre: "Les photos de couple"
     alt: "Laura et Alexis nez contre nez, la main de Laura sur la joue d'Alexis, sur une pelouse devant un bâtiment blanc"
