@@ -863,6 +863,25 @@ a {
   font-size: clamp(1.7rem, 2.6vw, 2.5rem);
 }
 
+.carte--alignee .carte__nom {
+  font-size: clamp(1.4rem, 1.9vw, 1.8rem);
+}
+
+/* Même hauteur que la carte 4/5 voisine : la grande fait deux colonnes et une gouttière de large,
+   d'où 5/8 de sa largeur sans la gouttière. La photo est rognée en haut et en bas seulement. */
+@media (min-width: 861px) {
+  .carte--alignee .carte__photo {
+    aspect-ratio: auto;
+    height: 0;
+    padding-bottom: calc(62.5% - 0.625 * clamp(16px, 2vw, 28px));
+  }
+
+  .carte--alignee .carte__img {
+    position: absolute;
+    inset: 0;
+  }
+}
+
 .carte__meta {
   font-size: 0.68rem;
   letter-spacing: 0.22em;
