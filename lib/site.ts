@@ -62,7 +62,7 @@ export const prestations: Prestation[] = [
   {
     nom: 'Reportage photo',
     description:
-      "Je suis votre journée des préparatifs jusqu'à la pièce montée, et je photographie ce qui se passe.",
+      "Des préparatifs à la pièce montée, je photographie les regards, les rires et tous ces petits moments que vous n'aurez pas vus passer.",
     inclus: [],
     prix: null,
     note: null,
@@ -73,7 +73,7 @@ export const prestations: Prestation[] = [
   {
     nom: 'Film de mariage',
     description:
-      "Un teaser de 30 secondes, puis un film d'une dizaine de minutes, monté sur une musique que nous choisissons ensemble.",
+      "Le film de votre journée, monté sur une musique que nous choisissons ensemble, pour la revivre autant de fois que vous voulez.",
     inclus: [],
     prix: null,
     note: null,
@@ -83,7 +83,7 @@ export const prestations: Prestation[] = [
   },
   {
     nom: 'Photo et film, seul',
-    description: 'Je couvre seul les deux regards sur la même journée : les photos, le teaser et le film.',
+    description: 'Une seule personne à vos côtés, qui alterne photo et vidéo pour garder les grands moments de votre journée.',
     inclus: [],
     prix: null,
     note: null,
