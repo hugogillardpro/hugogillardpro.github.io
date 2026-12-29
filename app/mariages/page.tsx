@@ -38,7 +38,7 @@ export default function PageMariages() {
           const large = i % 6 === 0;
           return (
             <div key={m.slug} className={large ? 'large' : undefined}>
-              <WeddingCard mariage={m} large={large} prioritaire={i < 2} />
+              <WeddingCard mariage={m} large={large} alignee={large && i > 0} prioritaire={i < 2} />
             </div>
           );
         })}
