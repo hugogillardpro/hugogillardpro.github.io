@@ -12,9 +12,6 @@ hero: ./laura-alexis-portee-baiser.jpg
 heroAlt: "Alexis porte Laura dans ses bras et l'embrasse sur une allée pavée, devant un grand bâtiment blanc à toit gris"
 couverture: ./laura-alexis-nez-contre-nez.jpg
 photos:
-  - src: ./laura-alexis-voiture-ancienne.jpg
-    chapitre: "Les préparatifs"
-    alt: "Voiture ancienne noire et crème garée sur des graviers devant une tour blanche portant une inscription"
   - src: ./laura-alexis-chauffeur-voiture.jpg
     chapitre: "Les préparatifs"
     alt: "Le chauffeur en manteau noir et casquette marche à côté de la voiture ancienne, sur une allée pavée bordée d'arbres"
@@ -36,6 +33,9 @@ photos:
   - src: ./laura-alexis-baiser-voile.jpg
     chapitre: "Les photos de couple"
     alt: "Alexis penche Laura pour l'embrasser, voile déployé, sur une terrasse pavée devant un bâtiment blanc, en noir et blanc"
+  - src: ./laura-alexis-portee-baiser.jpg
+    chapitre: "Les photos de couple"
+    alt: "Alexis porte Laura dans ses bras, nez contre nez, la robe blanche déployée, devant un grand bâtiment blanc"
 ---
 
 <!-- Indices relevés sur les photos pour aider à identifier les lieux (non publiés) :
