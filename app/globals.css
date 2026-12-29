@@ -954,13 +954,6 @@ a {
   margin-top: 6px;
 }
 
-.film__sous {
-  font-size: 0.68rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--nuit-texte-2);
-}
-
 /* ===== Formules ===== */
 .formules {
   display: grid;

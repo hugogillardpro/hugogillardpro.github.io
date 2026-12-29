@@ -180,7 +180,6 @@ export default function Accueil() {
                     <Couple nom={f.couple} />
                   )}
                 </p>
-                <p className="film__sous">Teaser de 30 secondes</p>
               </div>
             ))}
           </div>
