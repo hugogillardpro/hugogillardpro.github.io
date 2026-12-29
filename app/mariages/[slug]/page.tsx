@@ -6,7 +6,7 @@ import Gallery from '@/components/Gallery';
 import JsonLd from '@/components/JsonLd';
 import Photo from '@/components/Photo';
 import WeddingCard from '@/components/WeddingCard';
-import { chapitres, getMariage, getMariages } from '@/lib/content';
+import { getMariage, getMariages } from '@/lib/content';
 import { dateLongue, de, lieuTexte } from '@/lib/format';
 import { img } from '@/lib/images';
 import { getAvisMariage } from '@/lib/avis';
@@ -115,7 +115,7 @@ export default async function PageMariage({ params }: { params: Promise<Params> 
         )}
       </div>
 
-      <Gallery chapitres={chapitres(m)} />
+      <Gallery photos={m.photos.map(({ image, alt }) => ({ image, alt }))} />
 
       {m.film && vignette && (
         <section className="section section--nuit" aria-labelledby="titre-film">
