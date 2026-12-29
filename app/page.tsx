@@ -129,8 +129,8 @@ export default function Accueil() {
                 France, des préparatifs jusqu'à la pièce montée.
               </p>
               <p>
-                Le jour J, je reste en retrait. Je photographie ce qui se passe, et je ne vous emprunte que le temps de
-                quelques portraits. Le film reprend la journée sur une musique que nous choisissons ensemble.
+                Le jour J, je me fonds dans votre journée. Je capte les regards, les rires, les larmes, sans jamais vous
+              faire poser des heures. Vous profitez, je m'occupe de garder chaque souvenir.
               </p>
             </div>
             <Link href="/#prestations" className="lien">
