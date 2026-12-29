@@ -11,7 +11,7 @@ import type { Prestation } from '@/lib/site';
 
 export type Formule = Omit<Prestation, 'image'> & { image: Img };
 
-// Les trois formules, toujours lisibles en entier. Sur ordinateur, la photo de gauche suit la formule
+// Les quatre formules, toujours lisibles en entier. Sur ordinateur, la photo de gauche suit la formule
 // survolée (ou touchée) et un repère doré glisse jusqu'à elle. Sur mobile, chaque formule a sa photo.
 export default function Prestations({ formules }: { formules: Formule[] }) {
   const [actif, setActif] = useState(0);
