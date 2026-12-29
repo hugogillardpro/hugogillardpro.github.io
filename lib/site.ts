@@ -97,8 +97,8 @@ export const prestations: Prestation[] = [
     inclus: ['Deux personnes sur place', 'Plus de 800 photos', 'Teaser de 30 secondes', 'Film de plus de 10 minutes'],
     prix: null,
     note: 'La plus complète',
-    image: '/img/thomas-et-jenny/thomas-jenny-sortie-de-la-chapelle',
-    alt: "Thomas et Jenny descendent un chemin dallé entourés des invités, une chapelle blanche derrière eux",
+    image: '/img/thomas-et-jenny/thomas-jenny-sortie-de-la-chapelle-invites',
+    alt: "Thomas et Jenny sortent main dans la main d'une chapelle blanche, applaudis par leurs invités",
     exemple: null,
   },
 ];
