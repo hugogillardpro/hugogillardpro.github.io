@@ -73,11 +73,13 @@ export default function Prestations({ formules }: { formules: Formule[] }) {
                   {f.note && <span className="formule__note">{f.note}</span>}
                 </div>
                 <p className="formule__description">{f.description}</p>
-                <ul className="formule__inclus">
-                  {f.inclus.map((x) => (
-                    <li key={x}>{x}</li>
-                  ))}
-                </ul>
+                {f.inclus.length > 0 && (
+                  <ul className="formule__inclus">
+                    {f.inclus.map((x) => (
+                      <li key={x}>{x}</li>
+                    ))}
+                  </ul>
+                )}
                 {f.prix && <p className="formule__prix">À partir de {f.prix}</p>}
                 {f.exemple && 'film' in f.exemple && (
                   <button
