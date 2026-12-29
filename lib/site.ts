@@ -94,7 +94,7 @@ export const prestations: Prestation[] = [
   {
     nom: 'Photo et film, en duo',
     description: "Nous sommes deux sur place toute la journée : l'un photographie pendant que l'autre filme.",
-    inclus: ['Deux personnes sur place', 'Plus de 800 photos', 'Film de plus de 10 minutes'],
+    inclus: ['Deux personnes sur place', 'Plus de 800 photos', 'Teaser de 30 secondes', 'Film de plus de 10 minutes'],
     prix: null,
     note: 'La plus complète',
     image: '/img/allan-et-louis/allan-louis-fenetre',
