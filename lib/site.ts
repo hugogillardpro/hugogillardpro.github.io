@@ -77,8 +77,8 @@ export const prestations: Prestation[] = [
     inclus: ['Teaser de 30 secondes', "Film d'environ 10 minutes", 'Musique choisie ensemble'],
     prix: null,
     note: null,
-    image: '/img/films/ofZSioZLUv4',
-    alt: "Image du film d'Elodie et Cédric : les mariés enlacés devant une grange, au soleil couchant",
+    image: '/img/sophie-et-quentin/sophie-quentin-contre-jour-parc',
+    alt: "Sophie et Quentin marchent main dans la main sur une pelouse, à contre-jour sous les arbres.",
     exemple: { film: 'ofZSioZLUv4', couple: 'Elodie & Cédric' },
   },
   {
