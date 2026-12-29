@@ -44,7 +44,7 @@ export const site = {
   },
 };
 
-// Formules reprises du site actuel. Le prix « à partir de » s'affiche dès qu'il est renseigné (TVAC).
+// Formules : seulement le nom et une phrase, à la demande d'Hugo (`inclus` et `exemple` vides ne s'affichent pas). Le prix « à partir de » s'affiche dès qu'il est renseigné (TVAC).
 // `image` : une photo choisie par Hugo pour son ancien site (ou l'image du teaser pour le film).
 export type Prestation = {
   nom: string;
@@ -63,38 +63,38 @@ export const prestations: Prestation[] = [
     nom: 'Reportage photo',
     description:
       "Je suis votre journée des préparatifs jusqu'à la pièce montée, et je photographie ce qui se passe.",
-    inclus: ['Environ 700 photos retouchées', 'Galerie privée en ligne', 'Livraison en 3 à 5 mois'],
+    inclus: [],
     prix: null,
     note: null,
     image: '/img/sophie-et-quentin/sophie-quentin-sous-le-voile',
     alt: "Sophie et Quentin sous le voile, dans la nef d'une église gothique, en noir et blanc",
-    exemple: { mariage: 'sophie-et-quentin', couple: 'Sophie & Quentin' },
+    exemple: null,
   },
   {
     nom: 'Film de mariage',
     description:
       "Un teaser de 30 secondes, puis un film d'une dizaine de minutes, monté sur une musique que nous choisissons ensemble.",
-    inclus: ['Teaser de 30 secondes', "Film d'environ 10 minutes", 'Musique choisie ensemble'],
+    inclus: [],
     prix: null,
     note: null,
     image: '/img/sophie-et-quentin/sophie-quentin-contre-jour-parc',
     alt: "Sophie et Quentin marchent main dans la main sur une pelouse, à contre-jour sous les arbres.",
-    exemple: { film: 'ofZSioZLUv4', couple: 'Elodie & Cédric' },
+    exemple: null,
   },
   {
     nom: 'Photo et film, seul',
     description: 'Je couvre seul les deux regards sur la même journée : les photos, le teaser et le film.',
-    inclus: ['Environ 500 photos retouchées', 'Teaser de 30 secondes', 'Film de 6 à 8 minutes'],
+    inclus: [],
     prix: null,
     note: null,
     image: '/img/laura-et-alexis/laura-alexis-portee-baiser',
     alt: "Alexis porte Laura et l'embrasse, sa robe virevoltant devant une grande demeure blanche",
-    exemple: { film: '2l7xX6kgNaI', couple: 'Laura & Alexis' },
+    exemple: null,
   },
   {
     nom: 'Photo et film, en duo',
     description: "Nous sommes deux sur place toute la journée : l'un photographie pendant que l'autre filme.",
-    inclus: ['Deux personnes sur place', 'Plus de 800 photos', 'Teaser de 30 secondes', 'Film de plus de 10 minutes'],
+    inclus: [],
     prix: null,
     note: 'La plus complète',
     image: '/img/thomas-et-jenny/thomas-jenny-sortie-de-la-chapelle-invites',
