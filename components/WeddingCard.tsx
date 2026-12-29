@@ -12,7 +12,7 @@ export default function WeddingCard({
 }: {
   mariage: Mariage;
   large?: boolean;
-  // Grande carte rognée en hauteur pour s'aligner sur la carte verticale voisine, avec le même corps de texte.
+  // Grande carte rognée en hauteur pour s'aligner sur la carte verticale voisine ; carte ordinaire sur téléphone.
   alignee?: boolean;
   prioritaire?: boolean;
 }) {
@@ -25,7 +25,7 @@ export default function WeddingCard({
         <Photo
           image={large ? m.hero : m.couverture}
           alt=""
-          className="carte__img"
+          className={`carte__img ${alignee ? 'carte__img--paysage' : ''}`}
           sizes={
             large
               ? '(min-width: 1440px) 830px, (min-width: 860px) 62vw, 100vw'
@@ -33,6 +33,10 @@ export default function WeddingCard({
           }
           loading={prioritaire ? 'eager' : 'lazy'}
         />
+        {/* Sur téléphone, la carte passe à côté de sa voisine : photo verticale, pour ne pas rogner les côtés. */}
+        {alignee && (
+          <Photo image={m.couverture} alt="" className="carte__img carte__img--portrait" sizes="48vw" loading="lazy" />
+        )}
       </span>
       <span className="carte__nom">
         <Couple nom={m.couple} />
