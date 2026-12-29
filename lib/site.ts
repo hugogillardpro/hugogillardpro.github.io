@@ -97,8 +97,8 @@ export const prestations: Prestation[] = [
     inclus: ['Deux personnes sur place', 'Plus de 800 photos', 'Teaser de 30 secondes', 'Film de plus de 10 minutes'],
     prix: null,
     note: 'La plus complète',
-    image: '/img/allan-et-louis/allan-louis-fenetre',
-    alt: "Allan et Louis face à face près d'une fenêtre, dans une pièce au papier peint fleuri",
+    image: '/img/thomas-et-jenny/thomas-jenny-sortie-de-la-chapelle',
+    alt: "Thomas et Jenny descendent un chemin dallé entourés des invités, une chapelle blanche derrière eux",
     exemple: null,
   },
 ];
@@ -119,6 +119,8 @@ export const accueil = {
     mariage: 'laura-et-alexis',
   },
   mariageEnUne: 'sophie-et-quentin',
+  // Mariages toujours présents dans la sélection de l'accueil, en plus des plus récents.
+  mariagesChoisis: ['thomas-et-jenny'],
   // La grande photo est celle qu'Hugo avait choisie pour la présentation de son ancien site.
   apropos: {
     grande: '/img/sophie-et-quentin/sophie-quentin-pose-porte-glycine',
