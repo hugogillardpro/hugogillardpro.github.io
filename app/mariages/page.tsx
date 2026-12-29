@@ -36,9 +36,10 @@ export default function PageMariages() {
       <div className="conteneur grille-mariages grille-mariages--page">
         {mariages.map((m, i) => {
           const large = i % 6 === 0;
+          const alignee = large && i > 0;
           return (
-            <div key={m.slug} className={large ? 'large' : undefined}>
-              <WeddingCard mariage={m} large={large} alignee={large && i > 0} prioritaire={i < 2} />
+            <div key={m.slug} className={alignee ? 'large alignee' : large ? 'large' : undefined}>
+              <WeddingCard mariage={m} large={large} alignee={alignee} prioritaire={i < 2} />
             </div>
           );
         })}
