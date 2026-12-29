@@ -1,8 +1,8 @@
 ---
 slug: thomas-et-jenny
 couple: "Thomas & Jenny"
-date: null
-lieu: null
+date: 2025-07-07
+lieu: "Athènes, Grèce"
 commune: null
 zone: null
 film: null
