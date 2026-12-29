@@ -6,7 +6,7 @@ lieu: null
 commune: null
 zone: hainaut
 film: null
-publie: true
+publie: false
 resume: "Les préparatifs dans deux maisons, le mariage civil dans une salle communale aux murs de briques, puis la cérémonie religieuse dans une grande église. Portraits dans un parc et avec une décapotable ancienne, vin d'honneur, puis soirée dansante dans la salle de réception."
 hero: ./melissa-dylan-baiser-eglise.jpg
 heroAlt: "Melissa et Dylan s'embrassent pendant la cérémonie à l'église, les invités applaudissent en arrière-plan"
