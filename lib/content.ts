@@ -104,14 +104,3 @@ export function getMariage(slug: string): Mariage {
   if (!m) throw new Error(`Mariage introuvable : ${slug}`);
   return m;
 }
-
-// Regroupe les photos par moment de la journée, dans l'ordre du reportage.
-export function chapitres(m: Mariage): { titre: string; photos: PhotoMariage[] }[] {
-  const out: { titre: string; photos: PhotoMariage[] }[] = [];
-  for (const p of m.photos) {
-    const dernier = out[out.length - 1];
-    if (dernier && dernier.titre === p.chapitre) dernier.photos.push(p);
-    else out.push({ titre: p.chapitre, photos: [p] });
-  }
-  return out;
-}

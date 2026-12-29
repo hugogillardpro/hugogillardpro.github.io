@@ -5,8 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import Photo from './Photo';
 import type { Img } from '@/lib/images';
 
-export type PhotoItem = { image: Img; alt: string; chapitre: string };
-type Chapitre = { titre: string; photos: PhotoItem[] };
+export type PhotoItem = { image: Img; alt: string };
 type Rangee = { type: 'large' | 'paire' | 'seule'; photos: PhotoItem[] };
 // Comment la photo affichée est arrivée : elle glisse dans le sens du geste (clic ou balayage),
 // mais change sans animation au clavier, où l'on enchaîne les photos vite.
@@ -34,8 +33,7 @@ const TAILLES = {
   seule: '(min-width: 1440px) 780px, (min-width: 700px) 56vw, 90vw',
 };
 
-export default function Gallery({ chapitres }: { chapitres: Chapitre[] }) {
-  const toutes = chapitres.flatMap((c) => c.photos);
+export default function Gallery({ photos }: { photos: PhotoItem[] }) {
   const [index, setIndex] = useState<number | null>(null);
   const [entree, setEntree] = useState<Entree>('ouverture');
   const dialog = useRef<HTMLDialogElement>(null);
@@ -56,11 +54,11 @@ export default function Gallery({ chapitres }: { chapitres: Chapitre[] }) {
   };
   const suivante = (anime = true) => {
     setEntree(anime ? 'suivante' : 'aucune');
-    setIndex((i) => (i === null ? null : (i + 1) % toutes.length));
+    setIndex((i) => (i === null ? null : (i + 1) % photos.length));
   };
   const precedente = (anime = true) => {
     setEntree(anime ? 'precedente' : 'aucune');
-    setIndex((i) => (i === null ? null : (i - 1 + toutes.length) % toutes.length));
+    setIndex((i) => (i === null ? null : (i - 1 + photos.length) % photos.length));
   };
 
   useEffect(() => {
@@ -86,40 +84,35 @@ export default function Gallery({ chapitres }: { chapitres: Chapitre[] }) {
   }, [index === null]);
 
   let n = 0;
-  const actuelle = index === null ? null : toutes[index];
+  const actuelle = index === null ? null : photos[index];
 
   return (
     <>
-      <div className="galerie">
-      {chapitres.map((c) => (
-        <section key={c.titre} className="chapitre" aria-label={c.titre}>
-          <div className="conteneur">
-            <h2 className="chapitre__titre">{c.titre}</h2>
-            <div className="rangees">
-              {rangees(c.photos).map((r, ri) => (
-                <div key={ri} className={`rangee rangee--${r.type}`}>
-                  {r.photos.map((p) => {
-                    const i = n++;
-                    return (
-                      <figure key={p.image.id} data-apparition="photo">
-                        <button
-                          type="button"
-                          className="photo-bouton"
-                          onClick={() => ouvrir(i)}
-                          aria-label={`Agrandir : ${p.alt}`}
-                        >
-                          <Photo image={p.image} alt={p.alt} sizes={TAILLES[r.type]} loading="lazy" />
-                        </button>
-                      </figure>
-                    );
-                  })}
-                </div>
-              ))}
-            </div>
+      <section className="galerie" aria-label="Photos du mariage">
+        <div className="conteneur">
+          <div className="rangees">
+            {rangees(photos).map((r, ri) => (
+              <div key={ri} className={`rangee rangee--${r.type}`}>
+                {r.photos.map((p) => {
+                  const i = n++;
+                  return (
+                    <figure key={p.image.id} data-apparition="photo">
+                      <button
+                        type="button"
+                        className="photo-bouton"
+                        onClick={() => ouvrir(i)}
+                        aria-label={`Agrandir : ${p.alt}`}
+                      >
+                        <Photo image={p.image} alt={p.alt} sizes={TAILLES[r.type]} loading="lazy" />
+                      </button>
+                    </figure>
+                  );
+                })}
+              </div>
+            ))}
           </div>
-        </section>
-      ))}
-      </div>
+        </div>
+      </section>
 
       <dialog ref={dialog} className="visionneuse" aria-label="Photo en grand">
         {actuelle && index !== null && (
@@ -146,13 +139,13 @@ export default function Gallery({ chapitres }: { chapitres: Chapitre[] }) {
             <div className="visionneuse__pied">
               <p className="visionneuse__legende">{actuelle.alt}</p>
               <p className="visionneuse__compteur">
-                {index + 1} / {toutes.length}
+                {index + 1} / {photos.length}
               </p>
             </div>
             <button type="button" className="visionneuse__fermer" onClick={() => setIndex(null)} aria-label="Fermer">
               <X size={20} weight="light" aria-hidden="true" />
             </button>
-            {toutes.length > 1 && (
+            {photos.length > 1 && (
               <>
                 <button type="button" className="visionneuse__prec" onClick={() => precedente()} aria-label="Photo précédente">
                   <CaretLeft size={20} weight="light" aria-hidden="true" />
